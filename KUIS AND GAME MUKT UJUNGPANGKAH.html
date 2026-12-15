@@ -1,0 +1,927 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>MATERI TAPAK SUCI</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="MATERI TAPAK SUCI, Pimpinan Cabang Tapak Suci Ujungpangkah. Kuis dan game belajar untuk Ujian Kenaikan Tingkat (UKT) pencak silat Tapak Suci Putera Muhammadiyah. Isi nama dan pilih tingkat sabuk, lalu main kuis pilihan ganda, kartu hafalan, Arena Pendekar, Kilat 60 Detik, atau Cocokkan Pasangan. Tampilan merah dengan sinar matahari kuning, mode terang dan gelap.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: full-width red hero with a sunburst, then one narrow column. Home = settings panels; quiz = one question at a time. */
+:root{
+  --bg:#FBF3F3; --surface:#FFFFFF; --ink:#2B0A10; --muted:#7A5359; --line:#EBD3D5;
+  --brand:#C8102E; --brand-ink:#FFFFFF; --brand-soft:#FCE6E9;
+  --sun:#F2B705; --sun-soft:#FFF1C2;
+  --good:#17794B; --good-soft:#DFF3E8; --bad:#B45309; --bad-soft:#FDEBD3;
+  --hero-1:#E4162F; --hero-2:#A50F22; --hero-3:#650A16; --ray:rgba(255,205,60,.30);
+  --fx:rgba(200,16,46,.07); --glow:rgba(228,22,47,.10);
+  --belt-putih:#F7F7F7; --belt-kuning:#F2C500; --belt-biru:#1F4FD1; --belt-hitam:#14161F;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Source Sans 3',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#12070A; --surface:#201016; --ink:#FBEFF0; --muted:#C9A5AA; --line:#3C1B23;
+    --brand:#FF6B7A; --brand-ink:#2A0409; --brand-soft:#35131C;
+    --sun:#F5C542; --sun-soft:#3A2D0E;
+    --good:#5BD59A; --good-soft:#12382A; --bad:#FFB454; --bad-soft:#3F2A0C;
+    --hero-1:#B30F25; --hero-2:#7E0B1B; --hero-3:#3E0610; --ray:rgba(255,200,70,.22);
+    --fx:rgba(255,107,122,.08); --glow:rgba(228,22,47,.22);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#12070A; --surface:#201016; --ink:#FBEFF0; --muted:#C9A5AA; --line:#3C1B23;
+  --brand:#FF6B7A; --brand-ink:#2A0409; --brand-soft:#35131C;
+  --sun:#F5C542; --sun-soft:#3A2D0E;
+  --good:#5BD59A; --good-soft:#12382A; --bad:#FFB454; --bad-soft:#3F2A0C;
+  --hero-1:#B30F25; --hero-2:#7E0B1B; --hero-3:#3E0610; --ray:rgba(255,200,70,.22);
+  --fx:rgba(255,107,122,.08); --glow:rgba(228,22,47,.22);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--bg); color:var(--ink);
+  font:400 17px/1.55 var(--body);
+  padding-block:0 56px;
+}
+.wrap{max-width:752px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* page backdrop: faint sunburst from the top edge plus a red glow, behind everything */
+.fx{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 45% at 50% 0%,var(--glow),transparent 70%),
+    repeating-conic-gradient(from 0deg at 50% -4%,var(--fx) 0 3deg,transparent 3deg 10deg);
+  -webkit-mask-image:linear-gradient(#000 0,#000 35%,transparent 92%);
+  mask-image:linear-gradient(#000 0,#000 35%,transparent 92%)}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.15}
+h1{font-size:clamp(1.9rem,7vw,2.7rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.15rem;font-weight:800}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+
+.hero{position:relative;overflow:hidden;color:#fff;
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 30px);padding-bottom:34px;
+  background:linear-gradient(160deg,var(--hero-1) 0%,var(--hero-2) 55%,var(--hero-3) 100%);
+  border-bottom:4px solid var(--sun)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-conic-gradient(from -90deg at 50% 135%,var(--ray) 0 4deg,transparent 4deg 14deg);
+  -webkit-mask-image:radial-gradient(ellipse 85% 130% at 50% 100%,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse 85% 130% at 50% 100%,#000 0%,transparent 72%)}
+.hero .wrap{position:relative}
+.top{display:flex;gap:16px;align-items:center}
+.logo{flex:none;width:72px;height:72px;border-radius:50%;display:block;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 8px 22px rgba(0,0,0,.35)}
+.hero h1{color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.28)}
+.hero .eyebrow{color:#FFE9A8}
+.eyebrow{font:700 .78rem var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.lede{color:var(--muted);margin-top:14px;max-width:60ch}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:18px}
+.panel > h2{margin-bottom:12px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row.between{justify-content:space-between}
+.hint{color:var(--muted);font-size:.92rem}
+
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);font-weight:600;font-size:.95rem}
+.chip .n{font:700 .8rem var(--display);color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.chip[aria-pressed="true"] .n{color:inherit;opacity:.85}
+
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden;max-width:100%;flex-wrap:wrap}
+.seg button{border:0;background:var(--surface);padding:9px 16px;font-weight:600;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink)}
+
+.btn{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:12px 20px;font-weight:700}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:#1A1500}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.btn.block{width:100%;padding:15px 20px;font-size:1.05rem}
+.link{background:none;border:0;padding:4px 0;color:var(--brand);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+.best{display:inline-flex;gap:8px;align-items:center;background:var(--sun-soft);border-radius:10px;padding:6px 12px;font-size:.92rem;font-weight:600}
+
+.avatar-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:10px}.avatar-choice{border:1.5px solid var(--line);background:var(--surface);border-radius:13px;padding:10px 4px;font-size:2rem}.avatar-choice[aria-pressed="true"]{border:2px solid var(--brand);background:var(--brand-soft)}.avatar-big{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:var(--sun-soft);font-size:2.1rem}.material-item{padding:13px 0;border-bottom:1px solid var(--line)}.material-item:last-child{border-bottom:0}.material-item h3{font-size:1rem;margin-bottom:5px}.material-item p{color:var(--muted);font-size:.95rem}race-track{position:relative;background:repeating-linear-gradient(90deg,#ddd 0 18px,#fff 18px 36px);border-radius:14px;height:74px;overflow:hidden;margin:12px 0;border:2px solid var(--line)}.race-car{position:absolute;left:0;top:13px;font-size:2.5rem;transition:left .35s}.race-meter{height:10px;background:var(--line);border-radius:99px;overflow:hidden}.race-meter i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s}
+
+.belts{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.belts li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start}
+.sw{height:22px;border-radius:6px;border:1px solid var(--line);margin-top:3px}
+.belts b{font-weight:700}
+.belts span.d{display:block;color:var(--muted);font-size:.93rem}
+
+/* quiz */
+.qbar{display:flex;align-items:center;gap:12px;padding-top:22px}
+.qbar .count{font:700 .95rem var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.prog{flex:1;height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--brand);border-radius:99px;transition:width .25s}
+.cat{display:inline-block;margin-top:22px;font:700 .75rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand);background:var(--brand-soft);padding:4px 10px;border-radius:6px}
+.question{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,4.6vw,1.65rem);line-height:1.28;margin-top:12px;text-wrap:pretty}
+.opts{display:grid;gap:10px;margin-top:20px}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;min-width:0}
+.opt .k{flex:none;width:28px;height:28px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font:800 .85rem var(--display)}
+.opt .t{min-width:0;overflow-wrap:anywhere;padding-top:2px}
+.opt:not([disabled]):hover{border-color:var(--brand)}
+.opt[disabled]{cursor:default}
+.opt.good{border-color:var(--good);background:var(--good-soft)}
+.opt.good .k{background:var(--good);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt.bad .k{background:var(--bad);color:var(--surface)}
+.opt.dim{opacity:.6}
+.fb{margin-top:16px;padding:14px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface)}
+.fb.good{border-color:var(--good)}
+.fb.bad{border-color:var(--bad)}
+.fb h3{font-size:1rem;margin-bottom:4px}
+.fb.good h3{color:var(--good)}
+.fb.bad h3{color:var(--bad)}
+.next{margin-top:16px}
+
+/* result */
+.score{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.big{font:800 clamp(3rem,16vw,4.6rem)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.bars li{display:grid;gap:5px}
+.bars .l{display:flex;justify-content:space-between;gap:12px;font-weight:600;font-size:.95rem}
+.bars .l span:last-child{font-variant-numeric:tabular-nums;color:var(--muted)}
+.bars .tr{height:8px;border-radius:99px;background:var(--line);overflow:hidden}
+.bars .tr i{display:block;height:100%;background:var(--brand)}
+.rev{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.rev li{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--surface)}
+.rev .q{font-weight:700;margin-bottom:8px}
+.rev .you{color:var(--bad)}
+.rev .ans{color:var(--good);font-weight:600}
+.rev .ex{color:var(--muted);font-size:.93rem;margin-top:6px}
+
+/* flashcards */
+.card{display:block;width:100%;text-align:left;min-height:240px;margin-top:20px;padding:24px;border-radius:16px;border:1.5px solid var(--line);background:var(--surface)}
+.card.back{background:var(--brand);border-color:var(--brand);color:var(--brand-ink)}
+.card .tag{font:700 .75rem var(--body);letter-spacing:.1em;text-transform:uppercase;opacity:.7}
+.card .main{font-family:var(--display);font-weight:700;font-size:clamp(1.25rem,4.5vw,1.6rem);line-height:1.3;margin-top:12px;overflow-wrap:anywhere}
+.card .sub{margin-top:14px;opacity:.9}
+.card .tap{margin-top:18px;font-size:.88rem;opacity:.65}
+
+/* tingkat, game */
+.rank{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.rank .belt{height:30px;border-radius:6px;border:1px solid var(--line)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.tile{text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:14px;display:grid;gap:3px;align-content:start;min-width:0}
+.tile b{font:800 1.05rem var(--display)}
+.tile span{color:var(--muted);font-size:.9rem}
+.tile .tg{font:700 .68rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.tile.game{background:var(--sun-soft);border-color:transparent}
+.tile:not([disabled]):hover{border-color:var(--brand)}
+.tile[disabled]{opacity:.45;cursor:not-allowed}
+.banner{margin-top:14px;padding:10px 14px;border-radius:10px;background:var(--sun);color:#1A1500;font-weight:600}
+.hud{display:flex;gap:10px 16px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:22px}
+.hud .stat{font:700 .95rem var(--display);font-variant-numeric:tabular-nums}
+.hearts{font-size:1.25rem;letter-spacing:3px;color:var(--brand)}
+.combo{display:inline-block;background:var(--sun);color:#1A1500;font:800 .8rem var(--display);padding:3px 10px;border-radius:99px}
+.timer{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:12px}
+.timer i{display:block;height:100%;background:var(--brand)}
+.timer.low i{background:var(--bad)}
+.tfcard{margin-top:18px;padding:20px;border:2px solid var(--line);background:var(--surface);border-radius:16px;transition:background .15s,border-color .15s}
+.tfcard.good{border-color:var(--good);background:var(--good-soft)}
+.tfcard.bad{border-color:var(--bad);background:var(--bad-soft)}
+.tfcard .lab{font:700 .75rem var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.tfcard .ques{font-family:var(--display);font-weight:700;font-size:1.2rem;line-height:1.3;margin:6px 0 16px;overflow-wrap:anywhere}
+.tfcard .ans{font-size:1.2rem;font-weight:700;color:var(--brand);margin-top:4px;overflow-wrap:anywhere}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.tf .btn{padding:20px;font-size:1.15rem}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}
+@media (min-width:560px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{min-height:96px;padding:8px;border-radius:12px;border:1.5px solid var(--brand);background:var(--brand);color:var(--brand-ink);font:700 .9rem/1.25 var(--body);display:grid;place-items:center;text-align:center;overflow-wrap:anywhere;min-width:0}
+.mc.open{background:var(--surface);color:var(--ink)}
+.mc.done{background:var(--good-soft);color:var(--ink);border-color:var(--good);opacity:1}
+@media (prefers-reduced-motion: reduce){.tfcard{transition:none}}
+
+/* profil */
+.lbl{display:block;font:700 .8rem var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
+.inp{width:100%;font:inherit;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+.inp:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.grp{margin-top:12px}
+.gh{font-weight:700;font-size:.9rem;margin-bottom:6px}
+.dot{width:14px;height:14px;border-radius:50%;border:1px solid var(--line);flex:none}
+.chip[aria-pressed="true"] .dot{border-color:rgba(255,255,255,.75)}
+.err{color:var(--bad);font-weight:700;margin-top:12px}
+.hero .subtitle{font:700 .78rem/1.35 var(--body);letter-spacing:.14em;text-transform:uppercase;color:#FFE9A8;margin-top:8px;text-wrap:balance}
+
+.foot{margin-top:28px;color:var(--muted);font-size:.9rem}
+
+@media (prefers-reduced-motion: reduce){.prog i{transition:none}}
+</style>
+
+<div class="fx" aria-hidden="true"></div>
+<div class="hero">
+  <div class="wrap">
+    <header class="top">
+      <img class="logo" src="data:image/webp;base64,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" width="72" height="72" alt="Logo Tapak Suci">
+      <div>
+        <div class="eyebrow">Latihan Ujian Kenaikan Tingkat</div>
+        <h1>MATERI TAPAK SUCI</h1>
+        <div class="subtitle">PIMPINAN CABANG TAPAK SUCI UJUNGPANGKAH</div>
+      </div>
+    </header>
+  </div>
+</div>
+<div class="wrap"><main id="app"></main></div>
+
+<script>
+/* ---------- Bank soal (dari materi UKT yang diunggah) ---------- */
+var CATS=[['islam','Al-Islam'],['muh','Kemuhammadiyahan'],['ts','Sejarah Tapak Suci'],['lam','Lambang, Ikrar & Doa'],['tk','Jenjang & Sabuk'],['jr','Jurus & Materi UKT']];
+var BANK=[];
+function Q(c,q,a,w,e){BANK.push({c:c,q:q,a:a,w:w,e:e});}
+
+/* Al-Islam */
+Q('islam','Nabi Muhammad SAW dilahirkan di kota…','Mekah',['Madinah','Thaif','Yerusalem'],'Beliau lahir pada 12 Rabiul Awwal tahun Gajah di Mekah, pada zaman Jahiliyah.');
+Q('islam','Nabi Muhammad SAW lahir pada tanggal…','12 Rabiul Awwal tahun Gajah',['17 Ramadhan tahun Gajah','8 Zulhijjah tahun Gajah','1 Muharram tahun Gajah'],'Tanggal lahir Nabi adalah 12 Rabiul Awwal tahun Gajah.');
+Q('islam','Dinul Islam berarti…','Agama keselamatan',['Agama perdamaian dunia','Agama para nabi','Agama kebudayaan'],'Islam berasal dari Dinul Islam, yaitu agama keselamatan atau agama pembawa kehidupan yang selamat.');
+Q('islam','Ibu Nabi Muhammad SAW bernama…','Siti Aminah',['Siti Khodijah','Halimatussa’diyah','Siti Fatimah'],'Nabi lahir dari ibu bernama Siti Aminah dan ayah bernama Abdullah.');
+Q('islam','Ayah Nabi Muhammad SAW bernama…','Abdullah',['Abdul Mutholib','Abu Tholib','Abu Bakar'],'Ayah Nabi bernama Abdullah, ibunya Siti Aminah.');
+Q('islam','Kakek yang mengasuh dan membesarkan Nabi bernama…','Abdul Mutholib',['Abdullah','Abu Tholib','Utsman bin Affan'],'Nabi diasuh kakeknya, Abdul Mutholib. Setelah itu beliau diasuh pamannya, Abu Tholib.');
+Q('islam','Paman yang mengasuh Nabi hingga dewasa bernama…','Abu Tholib',['Abdul Mutholib','Abdullah','Umar bin Khattab'],'Sejak usia 8 tahun Nabi diasuh pamannya, Abu Tholib, sampai dewasa.');
+Q('islam','Siapa yang menyusui dan mengasuh Nabi di pedesaan?','Halimatussa’diyah',['Siti Aminah','Siti Khodijah','Siti Aisyah'],'Halimatussa’diyah, seorang hamba sahaya, menyusui dan mengasuh Nabi di pedesaan.');
+Q('islam','Gelar yang diterima Nabi sejak kecil adalah…','Al-Amin',['Al-Farooq','As-Siddiq','Dzun Nurain'],'Al-Amin artinya dapat dipercaya.');
+Q('islam','Sifat Rasul “Shiddiq” artinya…','Benar',['Dapat dipercaya','Cerdas','Penyampai'],'Shiddiq berarti benar.');
+Q('islam','Sifat Rasul “Amanah” artinya…','Dapat dipercaya',['Benar','Cerdas','Penyampai'],'Amanah berarti dapat dipercaya.');
+Q('islam','Sifat Rasul “Fathonah” artinya…','Cerdas',['Benar','Dapat dipercaya','Penyampai'],'Fathonah berarti cerdas.');
+Q('islam','Sifat Rasul “Tabligh” artinya…','Penyampai',['Benar','Dapat dipercaya','Cerdas'],'Tabligh berarti penyampai. Empat sifat Rasul: Shiddiq, Amanah, Fathonah, Tabligh.');
+Q('islam','Nabi diangkat menjadi Rasul pada usia…','40 tahun',['25 tahun','33 tahun','63 tahun'],'Nabi diangkat menjadi rasul pada usia 40 tahun.');
+Q('islam','Wahyu pertama diterima Nabi di…','Gua Hira',['Gua Tsur','Masjidil Haram','Bukit Uhud'],'Nabi menerima wahyu pertama di Gua Hira.');
+Q('islam','Wahyu pertama diterima Nabi pada tanggal…','17 Ramadhan',['12 Rabiul Awwal','8 Zulhijjah','10 Muharram'],'Wahyu pertama diterima pada 17 Ramadhan.');
+Q('islam','Wahyu pertama yang diterima Nabi adalah surat…','Al-‘Alaq',['Al-Fatihah','Al-Baqarah','Al-Anfal'],'Surat Al-‘Alaq ayat pertama: “Iqro bismirobbikal ladzi kholaq”.');
+Q('islam','“Iqro bismirobbikal ladzi kholaq” artinya…','Bacalah atas nama Tuhanmu yang menciptakan',['Dengan nama Allah yang maha pengasih','Segala puji bagi Allah','Dirikanlah shalat dan tunaikan zakat'],'Ayat pertama Al-‘Alaq berarti: bacalah atas nama Tuhanmu yang menciptakan.');
+Q('islam','Nabi menikah dengan Siti Khodijah pada usia…','25 tahun',['20 tahun','30 tahun','40 tahun'],'Nabi menikah pada usia 25 tahun dengan Siti Khodijah, seorang janda kaya.');
+Q('islam','Wanita pertama yang mengakui kerasulan Nabi dan masuk Islam adalah…','Siti Khodijah',['Siti Aminah','Siti Aisyah','Halimatussa’diyah'],'Siti Khodijah, istri Nabi, adalah wanita pertama yang masuk Islam.');
+Q('islam','Laki-laki dewasa pertama yang masuk Islam adalah…','Abu Bakar Assidiq',['Umar bin Khattab','Utsman bin Affan','Ali bin Abi Thalib'],'Laki-laki dewasa pertama: Abu Bakar Assidiq. Anak kecil pertama: Ali bin Abi Thalib.');
+Q('islam','Anak kecil pertama yang masuk Islam adalah…','Ali bin Abi Thalib',['Abu Bakar Assidiq','Utsman bin Affan','Umar bin Khattab'],'Ali bin Abi Thalib adalah anak kecil pertama yang mengakui kerasulan Nabi.');
+Q('islam','Mukjizat Nabi yang paling besar adalah…','Kitab suci Al-Quran',['Terbelahnya bulan','Isra Mi’raj','Air memancar dari jari'],'Mukjizat terbesar Nabi adalah Al-Quran.');
+Q('islam','Menurut materi, Al-Quran terdiri dari… juz','30',['20','40','114'],'Al-Quran terdiri dari 30 juz, 114 surat, dan 6666 ayat (menurut materi UKT).');
+Q('islam','Menurut materi, Al-Quran terdiri dari… surat','114',['30','99','124'],'30 juz, 114 surat, 6666 ayat.');
+Q('islam','Menurut materi UKT, jumlah ayat Al-Quran adalah…','6666 ayat',['6000 ayat','6600 ayat','6616 ayat'],'Materi menyebut 6666 ayat.');
+Q('islam','Al-Quran diturunkan selama kurang lebih…','22 tahun 2 bulan 22 hari',['10 tahun 2 bulan 10 hari','23 tahun 3 bulan 23 hari','40 tahun'],'Masa turunnya Al-Quran: 22 tahun 2 bulan 22 hari.');
+Q('islam','Nabi wafat pada tanggal…','12 Rabiul Awwal 11 H',['17 Ramadhan 11 H','8 Zulhijjah 10 H','1 Muharram 11 H'],'Nabi wafat 12 Rabiul Awwal 11 H, bertepatan 9 Juli 632 M.');
+Q('islam','Nabi wafat pada usia…','63 tahun',['40 tahun','60 tahun','70 tahun'],'Nabi wafat pada usia 63 tahun.');
+Q('islam','Menurut materi, Rasulullah menunaikan haji pada tahun…','10 H',['8 H','11 H','1 H'],'Haji Rasulullah pada 8 Zulhijjah 10 H (7 Maret 632 M).');
+Q('islam','Al-Quran dihimpun dan dibukukan oleh Sahabat…','Utsman bin Affan',['Abu Bakar Assidiq','Ali bin Abi Thalib','Abu Tholib'],'Al-Quran dibukukan oleh Sahabat Utsman bin Affan.');
+Q('islam','Surat yang diturunkan di Mekkah dinamakan…','Surat Makiyah',['Surat Madaniyah','Surat Hijriyah','Surat Mursalat'],'Diturunkan di Mekkah: Makiyah. Diturunkan di Madinah: Madaniyah.');
+Q('islam','Surat yang diturunkan di Madinah dinamakan…','Surat Madaniyah',['Surat Makiyah','Surat Hijriyah','Surat Jahiliyah'],'Madinah → Madaniyah, Mekkah → Makiyah.');
+Q('islam','Yang BUKAN termasuk khalifah yang membantu perjuangan dakwah Nabi menurut materi adalah…','Abu Tholib',['Abu Bakar Assidiq','Umar bin Khattab','Utsman bin Affan'],'Empat khalifah: Abu Bakar Assidiq, Umar bin Khattab, Utsman bin Affan, Ali bin Abi Thalib.');
+Q('islam','Dua hukum dan ketetapan Islam yang menjadi pedoman hidup adalah…','Al-Quran dan As-Sunnah (Al-Hadits)',['Al-Quran dan Ijma’','As-Sunnah dan Qiyas','Taurat dan Injil'],'Pedoman hidup umat Islam: Al-Quran dan As-Sunnah (Al-Hadits).');
+Q('islam','Al-Quran adalah…','Firman Allah SWT yang baku dan tidak dapat diubah',['Sikap dan tingkah laku Nabi','Kumpulan pendapat para sahabat','Tafsir para ulama'],'Al-Quran firman Allah SWT yang baku dan pasti.');
+Q('islam','Al-Hadits adalah…','Sikap dan tingkah laku Nabi yang dijadikan contoh bagi umat',['Firman Allah yang baku','Kumpulan surat Makiyah','Kitab para sahabat'],'Al-Hadits adalah sikap dan tingkah laku Nabi sebagai contoh kehidupan umat.');
+
+/* Kemuhammadiyahan */
+Q('muh','Secara bahasa, Muhammadiyah berarti…','Pengikut Nabi Muhammad SAW',['Pendiri agama Islam','Perkumpulan para ulama','Gerakan pemuda Islam'],'Muhammad = Nabi Muhammad, “iyah” = pengikut.');
+Q('muh','Menurut istilah, Muhammadiyah adalah…','Persyarikatan berasas Islam bersumber Al-Quran dan As-Sunnah',['Partai politik Islam','Perguruan pencak silat','Lembaga zakat'],'Muhammadiyah adalah badan persyarikatan yang berasaskan Islam, bersumber pada Al-Quran dan As-Sunnah.');
+Q('muh','Muhammadiyah didirikan oleh…','KH. Ahmad Dahlan',['KH. Hasyim Asy’ari','M. Wahid','H. Djarnawi Hadikusuma'],'Pendiri Muhammadiyah adalah KH. Ahmad Dahlan.');
+Q('muh','Muhammadiyah didirikan di kota…','Yogyakarta',['Jakarta','Banjar Negara','Surabaya'],'Muhammadiyah berdiri di Yogyakarta.');
+Q('muh','Muhammadiyah didirikan pada tanggal…','18 November 1912 M',['18 November 1921 M','10 November 1912 M','31 Juli 1963 M'],'18 November 1912 M, bertepatan 8 Zulhijjah 1330 H.');
+Q('muh','Tanggal berdirinya Muhammadiyah menurut kalender Hijriyah…','8 Zulhijjah 1330 H',['12 Rabiul Awwal 1330 H','10 Rabiul Awal 1383 H','17 Ramadhan 1330 H'],'8 Zulhijjah 1330 H = 18 November 1912 M.');
+Q('muh','Maksud dan tujuan Muhammadiyah adalah gerakan dakwah…','Amar ma’ruf nahi munkar',['Politik praktis','Perdagangan bebas','Seni dan budaya'],'Menegakkan dan menjunjung tinggi agama Islam hingga terwujud masyarakat utama yang adil dan makmur, diridhoi Allah SWT.');
+Q('muh','Majelis yang bergerak di bidang dakwah Islam adalah…','Majelis Tabligh',['Majelis Tarjih','Majelis Pustaka','Majelis Wakaf dan Kehartabendaan'],'Majelis Tabligh menangani dakwah Islam lewat berbagai metode dan sarana.');
+Q('muh','Majelis yang memperdalam penyelidikan ilmu agama Islam demi kemurnian dan kebenarannya adalah…','Majelis Tarjih',['Majelis Tabligh','Majelis Pustaka','Majelis Pembina Ekonomi'],'Tugas Majelis Tarjih: mempergiat dan memperdalam penyelidikan ilmu agama Islam.');
+Q('muh','Majelis yang memperluas ilmu pengetahuan, teknologi, dan penelitian menurut tuntunan Islam adalah…','Majelis Pendidikan dan Kebudayaan',['Majelis Tarjih','Majelis Tabligh','Majelis Pustaka'],'Amal usaha Majelis Pendidikan dan Kebudayaan adalah pembaharuan dan perluasan ilmu pengetahuan, teknologi, dan penelitian.');
+Q('muh','Majelis yang mengurus kepentingan bidang pustaka dan pengembangan ilmu-ilmu Islam adalah…','Majelis Pustaka',['Majelis Tarjih','Majelis Tabligh','Majelis Pembina Ekonomi'],'Majelis Pustaka menumbuhkan kesadaran akan pentingnya pustaka dan pengembangan ilmu Islam.');
+Q('muh','Majelis yang memelihara perwakafan umat Islam adalah…','Majelis Wakaf dan Kehartabendaan',['Majelis Pustaka','Majelis Tarjih','Majelis Tabligh'],'Majelis Wakaf dan Kehartabendaan melayani dan memelihara wakaf agar manfaatnya sampai kepada umat.');
+Q('muh','Majelis yang membimbing masyarakat memperbaiki kehidupan ekonomi sesuai ajaran Islam adalah…','Majelis Pembina Ekonomi',['Majelis Wakaf dan Kehartabendaan','Majelis Tarjih','Majelis Pendidikan dan Kebudayaan'],'Majelis Pembina Ekonomi membimbing masyarakat ke arah perbaikan kehidupan ekonomi sesuai ajaran Islam.');
+Q('muh','Berapa majelis yang disebut dalam materi UKT?','6',['4','5','8'],'Tabligh, Pendidikan dan Kebudayaan, Tarjih, Pustaka, Wakaf dan Kehartabendaan, Pembina Ekonomi.');
+Q('muh','Lembaga yang membantu pergerakan Muhammadiyah disebut…','Majelis',['Ortom','Muktamar','Tanwir'],'Lembaga pembantu Muhammadiyah disebut Majelis.');
+Q('muh','Organisasi di bawah naungan Muhammadiyah disebut…','Organisasi otonom (ortom)',['Majelis','Pimpinan cabang','Ranting'],'Muhammadiyah adalah induk persyarikatan; organisasi di bawahnya disebut ortom.');
+Q('muh','Aisyiyah beranggotakan…','Ibu-ibu Muhammadiyah',['Remaja putri','Mahasiswi','Pemuda'],'Aisyiyah: orang-orang Muhammadiyah, ibu-ibunya saja.');
+Q('muh','Nasyiatul Aisyiyah (NA) beranggotakan…','Aktivis muda putri Muhammadiyah',['Ibu-ibu Muhammadiyah','Mahasiswa','Pemuda putra'],'NA adalah ortom untuk aktivis muda putri.');
+Q('muh','Pemuda Muhammadiyah beranggotakan…','Kaum pemuda',['Ibu-ibu','Remaja pelajar','Mahasiswa'],'Pemuda Muhammadiyah beranggotakan kaum pemuda.');
+Q('muh','Ikatan Remaja Muhammadiyah (IRM) beranggotakan…','Remaja pelajar Muhammadiyah',['Mahasiswa','Ibu-ibu','Pemuda dewasa'],'IRM beranggotakan remaja-remaja pelajar Muhammadiyah.');
+Q('muh','Ikatan Mahasiswa Muhammadiyah (IMM) beranggotakan…','Mahasiswa dan mahasiswi Muhammadiyah',['Remaja pelajar','Ibu-ibu','Pemuda'],'IMM beranggotakan mahasiswa-mahasiswi Muhammadiyah.');
+Q('muh','Ortom Muhammadiyah di bidang bela diri adalah…','Tapak Suci',['Aisyiyah','IMM','Pemuda Muhammadiyah'],'Tapak Suci beranggotakan mereka yang menekuni bela diri, baik olah raga maupun seni.');
+Q('muh','Pimpinan pertama Muhammadiyah adalah…','KH. Ahmad Dahlan',['M. Wahid','M. Barie Irsad','Syamsudin'],'Pimpinan pertama Muhammadiyah: KH. Ahmad Dahlan.');
+Q('muh','Pergantian pimpinan Muhammadiyah dilakukan setiap…','Lima tahun sekali melalui muktamar',['Satu tahun sekali melalui tanwir','Tiga tahun sekali melalui rapat','Sepuluh tahun sekali melalui muktamar'],'Pergantian tiap lima tahun lewat muktamar Muhammadiyah.');
+Q('muh','NBM adalah singkatan dari…','Nomor Baku Muhammadiyah',['Nomor Besar Muhammadiyah','Nama Baku Majelis','Nomor Binaan Mahasiswa'],'Setiap anggota Muhammadiyah harus memiliki Nomor Baku Muhammadiyah (NBM).');
+Q('muh','Menurut materi, pada muktamar ke-44 di Jakarta terpilih…','Prof. Dr. M. Syafei Ma’arif',['KH. Ahmad Dahlan','H. Djarnawi Hadikusuma','M. Rustam Djunbad'],'Materi menyebut muktamar ke-44 di Jakarta memilih Prof. Dr. M. Syafei Ma’arif.');
+
+/* Sejarah Tapak Suci */
+Q('ts','Tapak Suci adalah organisasi otonom Muhammadiyah di bidang…','Pencak silat (seni bela diri)',['Pendidikan formal','Kesehatan','Ekonomi'],'Tapak Suci Putera Muhammadiyah adalah perguruan pencak silat berasas Islam.');
+Q('ts','Tapak Suci resmi berdiri pada…','10 Rabiul Awal 1383 H (31 Juli 1963 M)',['8 Zulhijjah 1330 H','12 Rabiul Awwal tahun Gajah','17 Agustus 1945'],'Materi menyebut 10 Rabiul Awal; catatan tambahan: 31 Juli 1963 di Kauman, Yogyakarta.');
+Q('ts','Berdirinya Tapak Suci diprakarsai oleh…','M. Wahid dan A. Dimiati',['KH. Ahmad Dahlan dan Syamsudin','M. Barie Irsad dan Ajib Hamzah','Zundar Weisman dan Anis Susanto'],'Keduanya murid dari guru besar perguruan Banjaran.');
+Q('ts','Perguruan Banjaran berasal dari…','Banjar Negara',['Yogyakarta','Kauman','Surabaya'],'Banjaran berasal dari Banjar Negara.');
+Q('ts','Perguruan Cikauman dipimpin oleh…','Kakak beradik M. Wahid dan A. Dimiati',['Syamsudin','Moch. Barie Irsad','H. Djarnawi Hadikusuma'],'Cikauman dipimpin kakak beradik M. Wahid dan A. Dimiati.');
+Q('ts','Perguruan Seranoman (Cikauman Utara) dipimpin oleh…','Syamsudin',['M. Wahid','A. Dimiati','Moch. Barie Irsad'],'Seranoman dipimpin Syamsudin.');
+Q('ts','Kasegu adalah…','Senjata khas Tapak Suci berbentuk lafal Muhammad',['Nama doa penutup','Jurus tingkat siswa','Sabuk khusus pendekar'],'Perguruan Kasegu dinamai sesuai senjata khas Tapak Suci.');
+Q('ts','Senjata Kasegu diciptakan oleh pendekar…','Moch. Barie Irsad',['M. Wahid','Syamsudin','Anis Susanto'],'Kasegu diciptakan oleh pendekar Moch. Barie Irsad.');
+Q('ts','Salah satu tujuan Tapak Suci adalah menjauhkan pencak silat dari pengaruh…','Syirik, bid’ah, tahayul, dan khurafat',['Olahraga prestasi','Kesenian daerah','Kebudayaan bangsa'],'Pencak silat dijauhkan dari ilmu sesaat yang diwarnai syirik, bid’ah, tahayul, dan khurafat.');
+Q('ts','Aqidah Tapak Suci bersumber pada…','Al-Quran dan As-Sunnah',['Adat perguruan','Keputusan pimpinan','Ijtihad pendekar'],'Tapak Suci beraqidah Islam bersumber pada Al-Quran dan As-Sunnah.');
+Q('ts','Muqodimah Tapak Suci terdapat dalam surat…','Al-Anfal ayat 60',['Al-‘Alaq ayat 1','Al-Baqarah ayat 60','Al-Fatihah ayat 1'],'Muqodimah Tapak Suci diambil dari Surat Al-Anfal ayat 60.');
+Q('ts','Tapak Suci berada di bawah naungan…','Persyarikatan Muhammadiyah',['IPSI saja','Majelis Tarjih','Pemuda Muhammadiyah'],'Tapak Suci adalah organisasi otonom di bawah naungan persyarikatan Muhammadiyah.');
+Q('ts','Salah satu maksud dan tujuan Tapak Suci adalah menjadi…','Pelopor dan pelangsung amal usaha persyarikatan Muhammadiyah',['Partai politik','Lembaga keuangan','Pengganti majelis tarjih'],'Maksud dan tujuan ke-4: pelopor pelangsung pergerakan amal usaha persyarikatan Muhammadiyah.');
+Q('ts','Penyusun AD dan ART Tapak Suci adalah…','M. Rustam Djunbad',['M. Fahmi Iskhom','Suharto Suja','Ajib Hamzah'],'AD dan ART disusun oleh M. Rustam Djunbad.');
+Q('ts','Pembuat doa dan ikrar Tapak Suci adalah…','H. Djarnawi Hadikusuma',['M. Rustam Djunbad','M. Fahmi Iskhom','Moh. Djakfal'],'Doa dan ikrar: H. Djarnawi Hadikusuma.');
+Q('ts','Pencipta lambang perguruan Tapak Suci adalah…','M. Fahmi Iskhom',['Suharto Suja','Ajib Hamzah','Zundar Weisman'],'Lambang perguruan: M. Fahmi Iskhom.');
+Q('ts','Pencipta lambang anggota Tapak Suci adalah…','Suharto Suja',['M. Fahmi Iskhom','Ajib Hamzah','Anis Susanto'],'Lambang anggota: Suharto Suja.');
+Q('ts','Pencipta lambang Kasegu adalah…','Ajib Hamzah',['Suharto Suja','M. Fahmi Iskhom','Moh. Djakfal'],'Lambang Kasegu: Ajib Hamzah.');
+Q('ts','Bentuk dan warna pakaian Tapak Suci dirancang oleh…','Zundar Weisman dan Anis Susanto',['M. Fahmi Iskhom dan Ajib Hamzah','M. Wahid dan A. Dimiati','Suharto Suja dan Moh. Djakfal'],'Bentuk dan warna pakaian: Zundar Weisman dan Anis Susanto.');
+Q('ts','Pemberi nama perguruan Tapak Suci adalah…','M. Barie Irsjad, M. Rustam Djunbad, dan Moh. Djakfal',['M. Wahid, A. Dimiati, dan Syamsudin','Zundar Weisman, Anis Susanto, dan Ajib Hamzah','M. Fahmi Iskhom, Suharto Suja, dan H. Djarnawi Hadikusuma'],'Nama perguruan ditetapkan oleh M. Barie Irsjad, M. Rustam Djunbad, dan Moh. Djakfal.');
+Q('ts','Pimpinan tertinggi Tapak Suci adalah…','Pimpinan Pusat',['Pimpinan Wilayah','Pimpinan Daerah','Pimpinan Cabang'],'Pimpinan Pusat berkedudukan di ibu kota negara.');
+Q('ts','Pimpinan Wilayah Tapak Suci berkedudukan di…','Provinsi (daerah tingkat I)',['Kabupaten atau kota madya','Ibu kota negara','Unit dalam kabupaten'],'Pimwil di provinsi, Pimda di kabupaten/kota madya, Pimcab di unit dalam kabupaten.');
+Q('ts','Pimpinan Daerah Tapak Suci berkedudukan di…','Setiap kabupaten atau kota madya',['Provinsi','Ibu kota negara','Setiap desa'],'Pimda berkedudukan di tiap kabupaten atau kota madya.');
+Q('ts','Pimpinan Cabang berkedudukan di…','Unit-unit dalam lingkup kabupaten',['Provinsi','Ibu kota negara','Kota madya saja'],'Pimcab setiap unit yang berada dalam lingkup kabupaten.');
+Q('ts','MPO (Majelis Pertimbangan Organisasi) diangkat dan disahkan oleh…','Tanwir',['Muktamar saja','Pimpinan Wilayah','Pimpinan Cabang'],'MPO diangkat dan disahkan oleh tanwir.');
+
+/* Lambang, Ikrar & Doa */
+Q('lam','Bentuk bulat pada lambang Tapak Suci melambangkan…','Bertekad bulat',['Keharuman','Kesucian','Keberanian'],'Bentuk bulat: bertekad bulat.');
+Q('lam','Dasar biru pada lambang melambangkan…','Keagungan',['Kekal abadi','Keberanian','Kejujuran'],'Berdasar biru: keagungan.');
+Q('lam','Tepi hitam pada lambang melambangkan…','Kekal abadi',['Keagungan','Kesucian','Kerendahan hati'],'Bertepi hitam: kekal abadi.');
+Q('lam','Bunga mawar pada lambang melambangkan…','Keharuman',['Kesucian','Keberanian','Kesempurnaan'],'Bunga mawar: keharuman.');
+Q('lam','Warna merah pada lambang melambangkan…','Keberanian',['Keharuman','Kesucian','Keagungan'],'Warna merah: keberanian.');
+Q('lam','Bunga melati sebelas melambangkan…','Rukun Iman dan Rukun Islam',['Sebelas pendiri perguruan','Sebelas jurus dasar','Sebelas tingkatan sabuk'],'Rukun Iman (6) + Rukun Islam (5) = 11 bunga melati.');
+Q('lam','Bunga melati putih melambangkan…','Kesucian',['Keharuman','Keberanian','Kejujuran'],'Bunga melati putih: kesucian.');
+Q('lam','Daun kelopak hijau melambangkan…','Kesempurnaan',['Kesucian','Keharuman','Persaudaraan'],'Daun kelopak hijau: kesempurnaan.');
+Q('lam','Tangan kanan pada lambang melambangkan…','Keutamaan',['Kejujuran','Persaudaraan','Kerendahan hati'],'Tangan kanan: keutamaan.');
+Q('lam','Tangan yang terbuka pada lambang melambangkan…','Kejujuran',['Keutamaan','Persaudaraan','Kerendahan hati'],'Terbuka: kejujuran.');
+Q('lam','Jari yang rapat pada lambang melambangkan…','Persaudaraan',['Kejujuran','Keutamaan','Kerendahan hati'],'Berjari rapat: persaudaraan.');
+Q('lam','Ibu jari yang ditekuk pada lambang melambangkan…','Kerendahan hati',['Persaudaraan','Kejujuran','Keberanian'],'Ibu jari ditekuk: kerendahan hati.');
+Q('lam','Sinar matahari kuning pada lambang melambangkan…','Putera Muhammadiyah',['Keagungan','Kekal abadi','Rukun Islam'],'Sinar matahari kuning: Putera Muhammadiyah.');
+Q('lam','Motto Tapak Suci Putera Muhammadiyah adalah…','Dengan iman dan akhlaq saya menjadi kuat, tanpa iman dan akhlaq saya menjadi lemah',['Dengan ilmu saya menjadi kuat, tanpa ilmu saya menjadi lemah','Dengan jurus saya menjadi kuat, tanpa jurus saya menjadi lemah','Dengan persaudaraan saya menjadi kuat, tanpa persaudaraan saya menjadi lemah'],'Butir ke-6 ikrar juga sama dengan motto ini.');
+Q('lam','Berapa butir ikrar siswa/anggota Tapak Suci Putera Muhammadiyah?','6 butir',['4 butir','5 butir','7 butir'],'Ikrar terdiri dari 6 butir.');
+Q('lam','Butir pertama ikrar Tapak Suci adalah…','Setia menjalankan ibadah dengan ikhlas karena Allah semata',['Mengabdi kepada bangsa dan negara','Menjauhkan diri dari perangai tercela','Patuh dan taat pada peraturan'],'Butir 1: setia menjalankan ibadah dengan ikhlas karena Allah semata.');
+Q('lam','“Mengabdi kepada bangsa dan negara serta membela keadilan dan kebenaran” adalah ikrar butir ke…','2',['1','3','5'],'Butir 2 ikrar.');
+Q('lam','“Menjauhkan diri dari segala perangai dan tingkah laku yang tercela” adalah ikrar butir ke…','3',['2','4','6'],'Butir 3 ikrar.');
+Q('lam','“Mencari pendamaian dan kasih sayang serta menjauhi perselisihan dan permusuhan” adalah ikrar butir ke…','4',['3','5','6'],'Butir 4 ikrar.');
+Q('lam','“Patuh dan taat pada peraturan serta percaya kepada kebijaksanaan pemimpin” adalah ikrar butir ke…','5',['2','4','6'],'Butir 5 ikrar.');
+Q('lam','Doa pembuka Tapak Suci memohon kepada Allah agar…','Ditambahkan ilmu dan dipahamkan',['Diberi kekuatan fisik','Ditunjukkan yang hak dan yang batil','Dilindungi dari musuh'],'“Ya Allah tambahkanlah ilmuku dan pahamkanlah hamba ini.”');
+Q('lam','Doa penutup Tapak Suci memohon agar ditunjukkan…','Yang hak itu hak dan yang batil itu batil, serta diberi kekuatan menjalankan dan menghindarinya',['Ilmu yang bertambah','Jurus yang sempurna','Lawan yang mudah'],'Doa penutup diakhiri “Walhamdulillahirobbil ‘alamiin”.');
+
+/* Jenjang & Sabuk */
+Q('tk','Sabuk putih dasar adalah tingkat…','Calon siswa',['Siswa dasar','Kader dasar','Pendekar muda'],'Putih Dasar = Calon Siswa.');
+Q('tk','Sabuk kuning dasar adalah tingkat…','Siswa dasar',['Calon siswa','Kader dasar','Siswa satu'],'Kuning Dasar = Siswa Dasar.');
+Q('tk','Sabuk kuning melati coklat empat adalah tingkat…','Siswa empat',['Siswa dasar','Kader utama','Pendekar utama'],'Kuning Melati Coklat Empat = Siswa Empat.');
+Q('tk','Sabuk kuning melati coklat dua adalah tingkat…','Siswa dua',['Siswa satu','Siswa tiga','Siswa empat'],'Kuning Melati Coklat Dua = Siswa Dua.');
+Q('tk','Sabuk biru dasar adalah tingkat…','Kader dasar (asisten pelatih)',['Siswa dasar','Pendekar muda','Kader utama'],'Biru Dasar = Kader Dasar, jabatan Asisten Pelatih.');
+Q('tk','Kader dengan sabuk biru melati merah satu berjabatan…','Pelatih muda',['Pelatih madya','Pelatih kepala','Asisten pelatih'],'Biru Melati Merah Satu = Kader Muda, jabatan Pelatih Muda.');
+Q('tk','Sabuk biru melati merah dua adalah tingkat…','Kader madya',['Kader muda','Kader kepala','Kader utama'],'Biru Melati Merah Dua = Kader Madya, jabatan Pelatih Madya.');
+Q('tk','Sabuk biru melati merah tiga adalah tingkat…','Kader kepala',['Kader muda','Kader madya','Kader utama'],'Biru Melati Merah Tiga = Kader Kepala, jabatan Pelatih Kepala.');
+Q('tk','Sabuk biru melati merah empat adalah tingkat…','Kader utama (pelatih utama)',['Kader kepala','Pendekar utama','Siswa empat'],'Biru Melati Merah Empat = Kader Utama, jabatan Pelatih Utama.');
+Q('tk','Jabatan untuk tingkat pendekar adalah…','Guru',['Pelatih','Asisten pelatih','Siswa'],'Pendekar menjabat sebagai guru; kader sebagai pelatih.');
+Q('tk','Sabuk hitam melati hitam satu adalah tingkat…','Pendekar muda (guru muda)',['Kader muda','Pendekar madya','Pendekar besar'],'Hitam Melati Hitam Satu = Pendekar Muda, jabatan Guru Muda.');
+Q('tk','Sabuk hitam melati hitam dua adalah tingkat…','Pendekar madya (guru madya)',['Pendekar muda','Pendekar kepala','Pendekar utama'],'Hitam Melati Hitam Dua = Pendekar Madya.');
+Q('tk','Sabuk hitam melati hitam tiga adalah tingkat…','Pendekar kepala (guru kepala)',['Pendekar madya','Pendekar utama','Kader kepala'],'Hitam Melati Hitam Tiga = Pendekar Kepala.');
+Q('tk','Sabuk hitam melati hitam empat adalah tingkat…','Pendekar utama (guru utama)',['Pendekar kepala','Pendekar besar','Kader utama'],'Hitam Melati Hitam Empat = Pendekar Utama.');
+Q('tk','Tingkat tertinggi dalam jenjang Tapak Suci adalah…','Pendekar besar (guru besar), hitam melati hitam lima',['Pendekar utama','Kader utama','Siswa empat'],'Hitam Melati Hitam Lima = Pendekar Besar, jabatan Guru Besar.');
+Q('tk','Sabuk berwarna biru menandakan tingkat…','Kader (pelatih)',['Siswa','Pendekar (guru)','Calon siswa'],'Biru = Kader; jabatan pelatih.');
+
+/* Jurus & Materi UKT */
+Q('jr','Berapa nama jurus dasar yang dipelajari siswa dasar (di luar pola langkah)?','8',['6','7','9'],'Katak, Merpati, Mawar, Naga, Lembu, Rajawali, Ikan, dan Harimau.');
+Q('jr','Yang BUKAN termasuk nama jurus dasar Tapak Suci adalah…','Jurus Singa',['Jurus Katak','Jurus Mawar','Jurus Naga'],'Jurus dasar: Katak, Merpati, Mawar, Naga, Lembu, Rajawali, Ikan, Harimau.');
+Q('jr','Yang termasuk jurus dasar mawar adalah…','Belitan tangkai mawar',['Katak berkejaran','Tandukan naga','Sabetan ikan terbang'],'Jurus mawar: mawar layu, mawar mekar, belitan tangkai mawar, mawar mekar menyongsong matahari.');
+Q('jr','Berapa gerak dalam jurus dasar mawar (materi Melati 1)?','4',['3','5','7'],'Mawar layu, mawar mekar, belitan tangkai mawar, mawar mekar menyongsong matahari.');
+Q('jr','“Katak berkejaran” termasuk jurus dasar…','Katak',['Mawar','Merpati','Rajawali'],'Jurus katak: katak berkejaran, katak kembar, katak melempar tubuh.');
+Q('jr','“Katak melempar tubuh” termasuk jurus dasar…','Katak',['Naga','Ikan terbang','Harimau'],'Katak melempar tubuh adalah salah satu dari tiga jurus katak.');
+Q('jr','“Tandukan naga” termasuk jurus dasar…','Naga',['Lembu','Harimau','Rajawali'],'Jurus naga: naga terbang, naga kembar, tandukan naga (juga sambaran naga dan tajian naga).');
+Q('jr','“Tajian naga” termasuk jurus dasar…','Naga',['Merpati','Ikan terbang','Katak'],'Tajian naga termasuk kelompok jurus naga.');
+Q('jr','Berapa gerak dalam jurus dasar rajawali (materi Melati 1)?','4',['3','5','7'],'Mengibas sayap, membuka sayap, menutup sayap, dan membentang sayap.');
+Q('jr','“Rajawali membentang sayap” termasuk jurus dasar…','Rajawali',['Merpati','Naga','Harimau'],'Rajawali membentang sayap adalah bagian dari jurus rajawali.');
+Q('jr','“Tandukan lembu jantan” termasuk jurus dasar…','Lembu',['Naga','Harimau','Mawar'],'Jurus lembu pada materi ini adalah tandukan lembu jantan.');
+Q('jr','“Ikan terbang menerjang sarang” termasuk jurus dasar…','Ikan terbang',['Harimau','Merpati','Katak'],'Jurus ikan terbang: menjulang ke angkasa, menggoyang sirip, sabetan, menerjang sarang.');
+Q('jr','“Sabetan” adalah gerak dari jurus…','Ikan terbang',['Mawar','Rajawali','Lembu'],'Sabetan ikan terbang.');
+Q('jr','Berapa gerak dalam jurus dasar harimau (materi Melati 1)?','7',['4','5','9'],'Membuka jalan, menutup jalan, terkaman harimau lapar, benturan, kibasan, menggoyang ekor, meliuk diri.');
+Q('jr','“Terkaman harimau lapar” termasuk jurus dasar…','Harimau',['Naga','Lembu','Rajawali'],'Terkaman harimau lapar adalah bagian dari jurus harimau.');
+Q('jr','“Pagutan merpati” termasuk jurus dasar…','Merpati',['Rajawali','Katak','Ikan terbang'],'Jurus merpati: pagutan merpati, merpati mengibas ekor, sambaran merpati.');
+Q('jr','Berapa gerak dalam jurus dasar merpati (materi Melati 1)?','3',['2','4','5'],'Pagutan merpati, merpati mengibas ekor, sambaran merpati.');
+Q('jr','Langkah 1–8 termasuk materi tingkat…','Siswa Melati 1',['Siswa Melati 2','Siswa Melati 3','Siswa Melati 4'],'Rangkaian gerak dasar dan langkah 1–8 ada di materi Melati 1.');
+Q('jr','“Balik 1–8” termasuk materi tingkat…','Siswa Melati 2',['Siswa Melati 1','Siswa Melati 3','Siswa Melati 4'],'Materi Melati 2 menambahkan Balik 1–8 (nomor 19).');
+Q('jr','Langkah segitiga, segi empat, dan paku-paku termasuk materi tingkat…','Siswa Melati 3',['Siswa Melati 1','Siswa Melati 2','Siswa Melati 4'],'Langkah segitiga, segi empat, dan paku-paku adalah materi Melati 3 (nomor 20–22).');
+Q('jr','Materi Melati 4 dan sabuk biru adalah…','Mengulang semua jurus: katak, ikan, naga, lembu, merpati, rajawali, harimau, mawar',['Hanya jurus mawar','Hanya langkah segitiga','Hanya teori Kemuhammadiyahan'],'Nomor 23: jurus katak / ikan / naga / lembu / merpati / rajawali / harimau / mawar.');
+Q('jr','Yang BUKAN materi UKT Siswa Melati 1 adalah…','Langkah segitiga',['Cara memakai sabuk','Doa pembuka dan penutup','Persembahan Tapak Suci'],'Langkah segitiga baru muncul di Melati 3.');
+Q('jr','Salah satu materi teori UKT Siswa Melati 1 adalah…','Sejarah dan keilmuan Tapak Suci',['Jurus Singa','Langkah paku-paku','Balik 1–8'],'Materi Melati 1 diawali sejarah dan keilmuan Tapak Suci, sikap penghormatan, dan doa pembuka-penutup.');
+</script>
+
+<script>
+(function(){
+'use strict';
+var app=document.getElementById('app');
+var S={view:'home',sel:{},count:10,run:null,cards:null,arena:null,blitz:null,match:null,race:null,pf:{name:'',tk:-1,err:''}};
+CATS.forEach(function(c){S.sel[c[0]]=true;});
+var tick=null;
+function stopTimer(){if(tick){clearInterval(tick);tick=null;}}
+
+/* ---------- util ---------- */
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function catName(id){for(var i=0;i<CATS.length;i++){if(CATS[i][0]===id)return CATS[i][1];}return id;}
+function catCount(id){return BANK.filter(function(q){return q.c===id;}).length;}
+function pool(){return BANK.filter(function(q){return S.sel[q.c];});}
+function nFor(){var p=pool().length;return S.count==='all'?p:Math.min(S.count,p);}
+function toTop(){try{window.scrollTo({top:0});}catch(e){}}
+var mem={};
+function lsGet(k){try{var v=localStorage.getItem(k);if(v!==null)return v;}catch(e){}return mem[k]===undefined?null:mem[k];}
+function lsSet(k,v){mem[k]=String(v);try{localStorage.setItem(k,String(v));}catch(e){}}
+function num(k){return parseInt(lsGet(k),10)||0;}
+
+/* ---------- poin dan akun online dinonaktifkan ---------- */
+function submitPoints(points){ /* Fitur papan poin telah dihapus. */ }
+
+function best(){try{return JSON.parse(lsGet('ukt-best'));}catch(e){return null;}}
+function saveBest(pct,n){var b=best();if(!b||pct>b.pct||(pct===b.pct&&n>b.n)){lsSet('ukt-best',JSON.stringify({pct:pct,n:n}));}}
+
+/* ---------- profil dan tingkat ---------- */
+var TK=[
+ ['Calon Siswa','putih','Putih dasar','Putih'],
+ ['Siswa Dasar','kuning','Kuning dasar','Kuning · Siswa'],
+ ['Siswa 1','kuning','Kuning melati coklat 1','Kuning · Siswa'],
+ ['Siswa 2','kuning','Kuning melati coklat 2','Kuning · Siswa'],
+ ['Siswa 3','kuning','Kuning melati coklat 3','Kuning · Siswa'],
+ ['Siswa 4','kuning','Kuning melati coklat 4','Kuning · Siswa'],
+ ['Kader Dasar','biru','Biru dasar, asisten pelatih','Biru · Kader (pelatih)'],
+ ['Kader Muda','biru','Biru melati merah 1, pelatih muda','Biru · Kader (pelatih)'],
+ ['Kader Madya','biru','Biru melati merah 2, pelatih madya','Biru · Kader (pelatih)'],
+ ['Kader Kepala','biru','Biru melati merah 3, pelatih kepala','Biru · Kader (pelatih)'],
+ ['Kader Utama','biru','Biru melati merah 4, pelatih utama','Biru · Kader (pelatih)'],
+ ['Pendekar Muda','hitam','Hitam melati hitam 1, guru muda','Hitam · Pendekar (guru)'],
+ ['Pendekar Madya','hitam','Hitam melati hitam 2, guru madya','Hitam · Pendekar (guru)'],
+ ['Pendekar Kepala','hitam','Hitam melati hitam 3, guru kepala','Hitam · Pendekar (guru)'],
+ ['Pendekar Utama','hitam','Hitam melati hitam 4, guru utama','Hitam · Pendekar (guru)'],
+ ['Pendekar Besar','hitam','Hitam melati hitam 5, guru besar','Hitam · Pendekar (guru)']
+];
+var TK_GROUPS=['Putih','Kuning · Siswa','Biru · Kader (pelatih)','Hitam · Pendekar (guru)'];
+var AVATARS=['🐯','🦁','🐺','🦊','🐉','🦅','🐻','🐼','🐸','🦈','🐲','🦉'];
+function getProfile(){
+  try{var p=JSON.parse(lsGet('ukt-profile'));if(p&&typeof p.name==='string'&&p.name.trim()&&TK[p.tk]){if(!AVATARS.includes(p.avatar))p.avatar='🐯';return p;}}catch(e){}
+  return null;
+}
+function saveProfile(name,tk,avatar){lsSet('ukt-profile',JSON.stringify({name:name,tk:tk,avatar:AVATARS.includes(avatar)?avatar:'🐯'}));}
+function who(){var p=getProfile();return p?esc(p.name)+' · Tingkat '+esc(TK[p.tk][0]):'';}
+
+/* ---------- data game cocokkan ---------- */
+var PAIRSETS={
+ lambang:{n:'Lambang',p:[['Bentuk bulat','Bertekad bulat'],['Dasar biru','Keagungan'],['Tepi hitam','Kekal abadi'],['Bunga mawar','Keharuman'],['Warna merah','Keberanian'],['Melati sebelas','Rukun Iman dan Rukun Islam'],['Melati putih','Kesucian'],['Daun kelopak hijau','Kesempurnaan'],['Tangan kanan','Keutamaan'],['Tangan terbuka','Kejujuran'],['Jari rapat','Persaudaraan'],['Ibu jari ditekuk','Kerendahan hati'],['Sinar matahari kuning','Putera Muhammadiyah']]},
+ sabuk:{n:'Sabuk',p:[['Putih dasar','Calon siswa'],['Kuning dasar','Siswa dasar'],['Kuning melati coklat 4','Siswa empat'],['Biru dasar','Kader dasar'],['Biru melati merah 1','Kader muda'],['Biru melati merah 3','Kader kepala'],['Biru melati merah 4','Kader utama'],['Hitam melati hitam 1','Pendekar muda'],['Hitam melati hitam 4','Pendekar utama'],['Hitam melati hitam 5','Pendekar besar']]},
+ tokoh:{n:'Tokoh Tapak Suci',p:[['M. Rustam Djunbad','Penyusun AD dan ART'],['H. Djarnawi Hadikusuma','Doa dan ikrar'],['M. Fahmi Iskhom','Lambang perguruan'],['Suharto Suja','Lambang anggota'],['Ajib Hamzah','Lambang Kasegu'],['Syamsudin','Pimpinan Seranoman'],['Moch. Barie Irsad','Pencipta senjata Kasegu'],['Zundar Weisman','Bentuk dan warna pakaian']]},
+ ortom:{n:'Ortom & Majelis',p:[['Aisyiyah','Ibu-ibu'],['Nasyiatul Aisyiyah','Putri muda'],['Pemuda Muhammadiyah','Kaum pemuda'],['IRM','Remaja pelajar'],['IMM','Mahasiswa'],['Tapak Suci','Bela diri'],['Majelis Tabligh','Dakwah Islam'],['Majelis Tarjih','Penyelidikan ilmu agama'],['Majelis Pustaka','Pustaka dan ilmu Islam'],['Majelis Wakaf','Perwakafan umat'],['Majelis Pembina Ekonomi','Bimbingan ekonomi']]},
+ jurus:{n:'Jurus',p:[['Mawar','Belitan tangkai mawar'],['Katak','Katak berkejaran'],['Naga','Tajian naga'],['Lembu','Tandukan lembu jantan'],['Rajawali','Membentang sayap'],['Ikan terbang','Menerjang sarang'],['Harimau','Meliuk diri'],['Merpati','Pagutan merpati']]},
+ rasul:{n:'Rasulullah & sahabat',p:[['Abdul Mutholib','Kakek Nabi'],['Abu Tholib','Paman Nabi'],['Siti Khodijah','Wanita pertama masuk Islam'],['Abu Bakar Assidiq','Laki-laki dewasa pertama masuk Islam'],['Ali bin Abi Thalib','Anak kecil pertama masuk Islam'],['Utsman bin Affan','Membukukan Al-Quran'],['Gua Hira','Tempat wahyu pertama'],['Al-‘Alaq','Surat wahyu pertama'],['Al-Amin','Dapat dipercaya'],['Shiddiq','Benar'],['Fathonah','Cerdas'],['Tabligh','Penyampai']]}
+};
+
+/* ---------- navigasi ---------- */
+function go(v){stopTimer();S.view=v;render();toTop();}
+
+/* ---------- komponen ---------- */
+function belt(k,t,d){return '<li><div class="sw" style="background:var(--belt-'+k+')"></div><div><b>'+esc(t)+'</b><span class="d">'+esc(d)+'</span></div></li>';}
+function tile(g,tag,name,desc,dis){
+  return '<button class="tile'+(tag==='Game'?' game':'')+'" data-act="play" data-g="'+g+'"'+(dis?' disabled':'')+'><span class="tg">'+tag+'</span><b>'+esc(name)+'</b><span>'+esc(desc)+'</span></button>';
+}
+function profileCard(){
+  var p=getProfile(),t=TK[p.tk];
+  return '<section class="panel"><div class="row" style="align-items:center"><div class="avatar-big">'+esc(p.avatar||'🐯')+'</div><div><div class="eyebrow">Profil peserta</div><h2>'+esc(p.name)+'</h2><div class="hint">Tingkat '+esc(t[0])+' · '+esc(t[2])+'</div></div></div><p class="hint" style="margin-top:10px">Nama dan tingkat sabuk dikunci setelah akun dibuat.</p></section>';
+}
+
+function optsHtml(opts,q,pick,act){
+  var L=['A','B','C','D'];
+  return opts.map(function(o,i){
+    var cls='opt',mk=L[i];
+    if(pick!==null){
+      if(o===q.a){cls+=' good';mk='✓';}
+      else if(i===pick){cls+=' bad';mk='✗';}
+      else cls+=' dim';
+    }
+    return '<button class="'+cls+'" data-act="'+act+'" data-i="'+i+'"'+(pick!==null?' disabled':'')+'><span class="k">'+mk+'</span><span class="t">'+esc(o)+'</span></button>';
+  }).join('');
+}
+function endButtons(g){
+  return '<div class="row" style="margin-top:16px"><button class="btn primary" data-act="replay" data-g="'+g+'">Main lagi</button><button class="btn" data-act="home">Menu utama</button></div>';
+}
+
+/* ---------- home ---------- */
+function home(){
+  var b=best(),n=nFor(),total=BANK.length;
+  var chips=CATS.map(function(c){
+    return '<button class="chip" data-act="cat" data-id="'+c[0]+'" aria-pressed="'+(!!S.sel[c[0]])+'">'+esc(c[1])+' <span class="n">'+catCount(c[0])+'</span></button>';
+  }).join('');
+  var counts=[10,20,30,'all'].map(function(v){
+    return '<button data-act="count" data-v="'+v+'" aria-pressed="'+(S.count===v)+'">'+(v==='all'?'Semua':v)+'</button>';
+  }).join('');
+  var dis=n===0;
+  var rec=[];
+  if(num('ukt-arena-best'))rec.push('Arena '+num('ukt-arena-best')+' poin');
+  if(num('ukt-blitz-best'))rec.push('Kilat '+num('ukt-blitz-best')+' poin');
+  if(num('ukt-match-best'))rec.push('Cocokkan '+num('ukt-match-best')+' langkah');
+  if(b)rec.push('Kuis '+b.pct+'% dari '+b.n+' soal');
+  return ''+
+  '<p class="lede">'+total+' soal dari materi Keislaman, Kemuhammadiyahan, dan Ketapaksucian. Latihan lewat kuis dan kartu hafalan, atau main game.</p>'+
+  profileCard()+
+  '<section class="panel"><div class="row between"><h2>Topik</h2><button class="link" data-act="allcats">Pilih semua</button></div>'+
+  '<div class="row">'+chips+'</div><p class="hint" style="margin-top:10px">Topik berlaku untuk Kuis, Kartu, Arena, dan Kilat.</p></section>'+
+  '<section class="panel"><h2>Belajar Materi</h2><p class="hint" style="margin-bottom:12px">Pelajari ringkasan materi terlebih dahulu sebelum mengerjakan soal. Materi disusun dari bank soal dan kartu hafalan yang tersedia di web ini.</p><button class="btn primary block" data-act="materials">📚 Buka Materi Belajar</button></section>'+
+  '<section class="panel"><h2>Latihan</h2>'+
+  '<div class="row" style="margin-bottom:12px"><span class="hint">Jumlah soal</span><div class="seg" role="group" aria-label="Jumlah soal">'+counts+'</div></div>'+
+  '<div class="tiles">'+
+   tile('quiz','Latihan','Kuis','Soal satu per satu dengan pembahasan dan skor akhir.',dis)+
+   tile('cards','Latihan','Kartu hafalan','Ketuk kartu untuk melihat jawaban dan pembahasan.',dis)+
+  '</div></section>'+
+  '<section class="panel"><h2>Game</h2><div class="tiles">'+
+   tile('arena','Game','Arena Pendekar','3 nyawa, 15 detik per soal. Jawab beruntun untuk kombo.',dis)+
+   tile('blitz','Game','Kilat 60 Detik','Benar atau salah secepat mungkin. Salah mengurangi 5 detik.',dis)+
+   tile('match','Game','Cocokkan Pasangan','Pasangkan lambang, sabuk, tokoh, atau jurus dengan artinya.',false)+
+   tile('race','Game','Balap Mobil Kuis','Mobil melaju cepat. Jawab soal sebelum waktu habis!',dis)+
+  '</div>'+(rec.length?'<p class="hint" style="margin-top:12px">Rekormu: '+rec.join(' · ')+'</p>':'')+'</section>'+
+  '<section class="panel"><h2>Jenjang sabuk</h2><ul class="belts">'+
+   belt('putih','Putih','Dasar: calon siswa.')+
+   belt('kuning','Kuning · Siswa','Kuning dasar (siswa dasar), kuning melati coklat 1–4 (siswa 1–4).')+
+   belt('biru','Biru · Kader (pelatih)','Biru dasar (asisten pelatih), melati merah 1–4: muda, madya, kepala, utama.')+
+   belt('hitam','Hitam · Pendekar (guru)','Melati hitam 1–5: muda, madya, kepala, utama, besar.')+
+  '</ul></section>'+
+  '<p class="foot">Soal disusun dari materi UKT yang kamu unggah. Silabus tiap cabang bisa sedikit berbeda, jadi cocokkan dengan pelatihmu.</p>';
+}
+
+/* ---------- kuis ---------- */
+function quiz(){
+  var r=S.run,it=r.items[r.i],q=it.q,answered=it.pick!==null,total=r.items.length;
+  var fb='';
+  if(answered){
+    var ok=it.opts[it.pick]===q.a;
+    fb='<div class="fb '+(ok?'good':'bad')+'" id="fb" aria-live="polite"><h3>'+(ok?'Benar':'Belum tepat')+'</h3><p>'+(ok?'':'Jawaban yang benar: <b>'+esc(q.a)+'</b>. ')+esc(q.e)+'</p></div>'+
+    '<button class="btn primary block next" id="nextBtn" data-act="next">'+(r.i+1<total?'Soal berikutnya':'Lihat hasil')+'</button>';
+  }
+  var done=r.i+(answered?1:0);
+  return ''+
+  '<div class="qbar"><button class="link" data-act="quit">Keluar</button><div class="prog" role="progressbar" aria-valuemin="0" aria-valuemax="'+total+'" aria-valuenow="'+done+'"><i style="width:'+Math.round(done/total*100)+'%"></i></div><span class="count">'+(r.i+1)+' / '+total+'</span></div>'+
+  '<span class="cat">'+esc(catName(q.c))+'</span>'+
+  '<h2 class="question">'+esc(q.q)+'</h2>'+
+  '<div class="opts">'+optsHtml(it.opts,q,it.pick,'pick')+'</div>'+fb;
+}
+function result(){
+  var r=S.run,total=r.items.length,ok=r.score,pct=Math.round(ok/total*100);
+  var msg=pct>=90?'Siap menghadapi ujian.':pct>=70?'Sudah bagus. Ulangi bagian yang masih salah.':pct>=50?'Cukup, tapi masih perlu latihan.':'Baca lagi materinya, lalu coba lagi.';
+  var per={};
+  r.items.forEach(function(it){var c=it.q.c;per[c]=per[c]||{n:0,ok:0};per[c].n++;if(it.opts[it.pick]===it.q.a)per[c].ok++;});
+  var bars=CATS.filter(function(c){return per[c[0]];}).map(function(c){
+    var p=per[c[0]];return '<li><div class="l"><span>'+esc(c[1])+'</span><span>'+p.ok+' / '+p.n+'</span></div><div class="tr"><i style="width:'+Math.round(p.ok/p.n*100)+'%"></i></div></li>';
+  }).join('');
+  var wrong=r.items.filter(function(it){return it.opts[it.pick]!==it.q.a;});
+  var rev=wrong.map(function(it){
+    return '<li><div class="q">'+esc(it.q.q)+'</div><div class="you">Jawabanmu: '+esc(it.opts[it.pick])+'</div><div class="ans">Benar: '+esc(it.q.a)+'</div><div class="ex">'+esc(it.q.e)+'</div></li>';
+  }).join('');
+  return ''+
+  '<section class="panel" style="margin-top:24px"><div class="hint" style="margin-bottom:8px">'+who()+'</div><div class="score"><div class="big">'+pct+'%</div><div><h2>'+ok+' dari '+total+' benar</h2><p class="hint" style="margin-top:4px">'+msg+'</p></div></div>'+
+  '<div class="row" style="margin-top:16px">'+
+  (wrong.length?'<button class="btn primary" data-act="retrywrong">Ulangi '+wrong.length+' soal yang salah</button>':'')+
+  '<button class="btn'+(wrong.length?'':' primary')+'" data-act="again">Kuis baru</button><button class="btn" data-act="home">Menu utama</button></div></section>'+
+  '<section class="panel"><h2>Per topik</h2><ul class="bars">'+bars+'</ul></section>'+
+  (wrong.length?'<section class="panel"><h2>Pembahasan soal yang salah</h2><ul class="rev">'+rev+'</ul></section>':'');
+}
+function cards(){
+  var c=S.cards,q=c.items[c.i],total=c.items.length;
+  var face=c.flip
+   ? '<button class="card back" data-act="flip" aria-live="polite"><div class="tag">Jawaban</div><div class="main">'+esc(q.a)+'</div><div class="sub">'+esc(q.e)+'</div><div class="tap">Ketuk untuk kembali ke pertanyaan</div></button>'
+   : '<button class="card" data-act="flip"><div class="tag">'+esc(catName(q.c))+'</div><div class="main">'+esc(q.q)+'</div><div class="tap">Ketuk untuk melihat jawaban</div></button>';
+  return ''+
+  '<div class="qbar"><button class="link" data-act="quit">Keluar</button><div class="prog"><i style="width:'+Math.round((c.i+1)/total*100)+'%"></i></div><span class="count">'+(c.i+1)+' / '+total+'</span></div>'+
+  face+
+  '<div class="row between" style="margin-top:16px"><button class="btn" data-act="cprev"'+(c.i===0?' disabled':'')+'>Sebelumnya</button><button class="btn primary" data-act="cnext">'+(c.i+1<total?'Berikutnya':'Acak ulang')+'</button></div>';
+}
+function startQuiz(list){
+  S.run={items:list.map(function(q){return {q:q,opts:shuffle([q.a].concat(q.w)),pick:null};}),i:0,score:0,g:null};
+  go('quiz');
+}
+
+/* ---------- Arena Pendekar ---------- */
+var ARENA_T=15;
+function startArena(){
+  var list=shuffle(pool());if(!list.length)return;
+  S.arena={list:list,i:0,lives:3,score:0,streak:0,best:0,ok:0,cur:null,g:null,hs:0,newBest:false};
+  loadArenaQ();
+}
+function loadArenaQ(){
+  var A=S.arena,q=A.list[A.i];
+  A.cur={q:q,opts:shuffle([q.a].concat(q.w)),pick:null,pts:0,left:ARENA_T};
+  A.t0=Date.now();
+  go('arena');
+  tick=setInterval(arenaTick,100);
+}
+function arenaTick(){
+  var A=S.arena;
+  if(!A||S.view!=='arena'||A.cur.pick!==null){stopTimer();return;}
+  var left=ARENA_T-(Date.now()-A.t0)/1000;
+  if(left<=0){answerArena(-1);return;}
+  A.cur.left=left;
+  var f=document.getElementById('tfill'),n=document.getElementById('tnum'),bar=document.getElementById('tbar');
+  if(f)f.style.width=(left/ARENA_T*100)+'%';
+  if(n)n.textContent=Math.ceil(left)+' dtk';
+  if(bar)bar.classList.toggle('low',left<5);
+}
+function answerArena(i){
+  var A=S.arena,c=A.cur;if(!c||c.pick!==null)return;
+  stopTimer();
+  if(i===-1)c.left=0;
+  c.pick=i;
+  if(i>=0&&c.opts[i]===c.q.a){
+    A.streak++;if(A.streak>A.best)A.best=A.streak;A.ok++;
+    c.pts=10+Math.min(A.streak-1,5)*5+Math.ceil(c.left/3);
+    A.score+=c.pts;
+  }else{A.streak=0;A.lives--;}
+  render();
+}
+function arenaView(){
+  var A=S.arena,c=A.cur,q=c.q,done=c.pick!==null;
+  var hearts='';for(var i=0;i<3;i++)hearts+=(i<A.lives?'♥':'♡');
+  var ok=done&&c.pick>=0&&c.opts[c.pick]===q.a;
+  var fb='';
+  if(done){
+    var over=A.lives<=0||A.i+1>=A.list.length;
+    fb='<div class="fb '+(ok?'good':'bad')+'" id="fb" aria-live="polite"><h3>'+(ok?'Benar, +'+c.pts+' poin':(c.pick===-1?'Waktu habis':'Belum tepat, nyawa berkurang'))+'</h3><p>'+(ok?'':'Jawaban yang benar: <b>'+esc(q.a)+'</b>. ')+esc(q.e)+'</p></div>'+
+    '<button class="btn primary block next" id="nextBtn" data-act="anext">'+(over?'Lihat hasil':'Soal berikutnya')+'</button>';
+  }
+  return ''+
+  '<div class="hud"><button class="link" data-act="quit">Keluar</button><span class="hearts" aria-label="Nyawa '+A.lives+' dari 3">'+hearts+'</span><span class="stat">Skor '+A.score+'</span>'+(A.streak>=2?'<span class="combo">Kombo x'+A.streak+'</span>':'')+'<span class="stat" id="tnum">'+Math.ceil(c.left)+' dtk</span></div>'+
+  '<div class="timer'+(c.left<5?' low':'')+'" id="tbar"><i id="tfill" style="width:'+(c.left/ARENA_T*100)+'%"></i></div>'+
+  '<span class="cat">'+esc(catName(q.c))+'</span>'+
+  '<h2 class="question">'+esc(q.q)+'</h2>'+
+  '<div class="opts">'+optsHtml(c.opts,q,c.pick,'apick')+'</div>'+fb;
+}
+function finishArena(){
+  var A=S.arena;
+  var prev=num('ukt-arena-best');
+  A.newBest=A.score>prev;A.hs=Math.max(prev,A.score);
+  if(A.newBest)lsSet('ukt-arena-best',A.score);
+  submitPoints(A.score);
+  go('arenaend');
+}
+function arenaEnd(){
+  var A=S.arena,all=A.lives>0&&A.i+1>=A.list.length;
+  return '<section class="panel" style="margin-top:24px"><div class="hint" style="margin-bottom:6px">'+who()+'</div><div class="eyebrow">'+(all?'Semua soal selesai':'Nyawa habis')+'</div>'+
+  '<div class="score" style="margin-top:6px"><div class="big">'+A.score+'</div><div><h2>poin</h2><p class="hint" style="margin-top:4px">'+A.ok+' jawaban benar · kombo terbaik x'+A.best+'</p></div></div>'+
+  '<p style="margin-top:12px">'+(A.newBest?'<span class="best">Rekor baru Arena</span>':'<span class="hint">Rekor Arena: '+A.hs+' poin</span>')+'</p>'+
+  endButtons('arena')+'</section>';
+}
+
+/* ---------- Kilat 60 Detik ---------- */
+var BLITZ_T=60;
+function blitzLeft(){var B=S.blitz;return BLITZ_T-(Date.now()-B.t0)/1000-B.pen;}
+function makeBlitzCard(){
+  var B=S.blitz;
+  if(B.i>=B.list.length){B.list=shuffle(B.list);B.i=0;}
+  var q=B.list[B.i++];
+  var truth=Math.random()<0.5;
+  B.cur={q:q,truth:truth,shown:truth?q.a:q.w[Math.floor(Math.random()*q.w.length)]};
+}
+function startBlitz(){
+  var list=shuffle(pool());if(!list.length)return;
+  S.blitz={list:list,i:0,pen:0,score:0,streak:0,best:0,ok:0,miss:[],cur:null,g:null,hs:0,newBest:false,t0:Date.now()};
+  makeBlitzCard();
+  go('blitz');
+  S.blitz.t0=Date.now();
+  tick=setInterval(blitzTick,100);
+}
+function blitzTick(){
+  var B=S.blitz;if(!B||S.view!=='blitz'){stopTimer();return;}
+  var left=blitzLeft();
+  if(left<=0){finishBlitz();return;}
+  var f=document.getElementById('tfill'),n=document.getElementById('tnum'),bar=document.getElementById('tbar');
+  if(f)f.style.width=Math.min(100,left/BLITZ_T*100)+'%';
+  if(n)n.textContent=Math.ceil(left)+' dtk';
+  if(bar)bar.classList.toggle('low',left<10);
+}
+function answerBlitz(says){
+  var B=S.blitz;if(!B||S.view!=='blitz')return;
+  var c=B.cur,ok=(says===c.truth);
+  if(ok){B.streak++;if(B.streak>B.best)B.best=B.streak;B.ok++;B.score+=10+(B.streak>=5?5:0);}
+  else{B.streak=0;B.pen+=5;B.miss.push(c);}
+  if(blitzLeft()<=0){finishBlitz();return;}
+  makeBlitzCard();render();
+  var el=document.getElementById('tfcard');
+  if(el){el.classList.add(ok?'good':'bad');setTimeout(function(){el.classList.remove('good','bad');},300);}
+}
+function blitzView(){
+  var B=S.blitz,c=B.cur,left=Math.max(0,blitzLeft());
+  return ''+
+  '<div class="hud"><button class="link" data-act="quit">Keluar</button><span class="stat">Skor '+B.score+'</span>'+(B.streak>=2?'<span class="combo">Kombo x'+B.streak+'</span>':'')+'<span class="stat" id="tnum">'+Math.ceil(left)+' dtk</span></div>'+
+  '<div class="timer'+(left<10?' low':'')+'" id="tbar"><i id="tfill" style="width:'+Math.min(100,left/BLITZ_T*100)+'%"></i></div>'+
+  '<div class="tfcard" id="tfcard"><div class="lab">'+esc(catName(c.q.c))+'</div><div class="ques">'+esc(c.q.q)+'</div><div class="lab">Jawaban yang ditawarkan</div><div class="ans">'+esc(c.shown)+'</div></div>'+
+  '<div class="tf"><button class="btn" data-act="bans" data-v="0">Salah</button><button class="btn primary" data-act="bans" data-v="1">Benar</button></div>'+
+  '<p class="hint" style="margin-top:12px">Panah kiri = Salah, panah kanan = Benar. Jawaban keliru mengurangi 5 detik.</p>';
+}
+function finishBlitz(){
+  var B=S.blitz;if(!B)return;
+  stopTimer();
+  var prev=num('ukt-blitz-best');
+  B.newBest=B.score>prev;B.hs=Math.max(prev,B.score);
+  if(B.newBest)lsSet('ukt-blitz-best',B.score);
+  submitPoints(B.score);
+  go('blitzend');
+}
+function blitzEnd(){
+  var B=S.blitz;
+  var rev=B.miss.map(function(m){
+    return '<li><div class="q">'+esc(m.q.q)+'</div><div class="you">Ditawarkan: '+esc(m.shown)+' ('+(m.truth?'sebenarnya benar':'sebenarnya salah')+')</div><div class="ans">Jawaban benar: '+esc(m.q.a)+'</div><div class="ex">'+esc(m.q.e)+'</div></li>';
+  }).join('');
+  return '<section class="panel" style="margin-top:24px"><div class="hint" style="margin-bottom:6px">'+who()+'</div><div class="eyebrow">Waktu habis</div>'+
+  '<div class="score" style="margin-top:6px"><div class="big">'+B.score+'</div><div><h2>poin</h2><p class="hint" style="margin-top:4px">'+B.ok+' jawaban benar · kombo terbaik x'+B.best+'</p></div></div>'+
+  '<p style="margin-top:12px">'+(B.newBest?'<span class="best">Rekor baru Kilat</span>':'<span class="hint">Rekor Kilat: '+B.hs+' poin</span>')+'</p>'+
+  endButtons('blitz')+'</section>'+
+  (B.miss.length?'<section class="panel"><h2>Pembahasan jawaban yang keliru</h2><ul class="rev">'+rev+'</ul></section>':'');
+}
+
+/* ---------- Cocokkan Pasangan ---------- */
+function msetup(){
+  var keys=Object.keys(PAIRSETS);
+  var btns=keys.map(function(k){return '<button class="tile" data-act="mstart" data-set="'+k+'"><b>'+esc(PAIRSETS[k].n)+'</b><span>'+PAIRSETS[k].p.length+' pasangan tersedia</span></button>';}).join('')+
+   '<button class="tile game" data-act="mstart" data-set="campur"><span class="tg">Acak</span><b>Campur semua</b><span>Pasangan dari semua topik</span></button>';
+  return '<div class="qbar"><button class="link" data-act="quit">Kembali</button></div>'+
+   '<h2 class="question" style="margin-top:22px">Cocokkan Pasangan</h2>'+
+   '<p class="lede">Buka dua kartu. Kalau keduanya pasangan yang benar, kartu tetap terbuka. Selesaikan 6 pasangan dengan langkah sesedikit mungkin.</p>'+
+   '<div class="tiles" style="margin-top:18px">'+btns+'</div>';
+}
+function startMatch(set){
+  var src;
+  if(set==='campur'){src=[];Object.keys(PAIRSETS).forEach(function(k){src=src.concat(PAIRSETS[k].p);});}
+  else src=PAIRSETS[set].p;
+  var pick=shuffle(src).slice(0,6),cs=[];
+  pick.forEach(function(p,k){cs.push({id:k,t:p[0],open:false,done:false});cs.push({id:k,t:p[1],open:false,done:false});});
+  S.match={set:set,pairs:pick.length,cards:shuffle(cs),sel:[],lock:false,moves:0,matched:0,t0:Date.now(),g:null,time:0,hs:0,newBest:false};
+  go('match');
+  tick=setInterval(matchTick,500);
+}
+function fmtTime(s){var m=Math.floor(s/60),r=s%60;return m+':'+(r<10?'0':'')+r;}
+function matchTick(){
+  var M=S.match;if(!M||S.view!=='match'){stopTimer();return;}
+  var e=document.getElementById('mt');if(e)e.textContent=fmtTime(Math.floor((Date.now()-M.t0)/1000));
+}
+function matchView(){
+  var M=S.match;
+  var g=M.cards.map(function(c,i){
+    var show=c.open||c.done;
+    return '<button class="mc'+(c.done?' done':show?' open':'')+'" data-act="mflip" data-i="'+i+'"'+(c.done?' disabled':'')+' aria-label="'+(show?esc(c.t):'Kartu tertutup')+'">'+(show?esc(c.t):'?')+'</button>';
+  }).join('');
+  return ''+
+  '<div class="hud"><button class="link" data-act="quit">Keluar</button><span class="stat">Langkah '+M.moves+'</span><span class="stat">Pasangan '+M.matched+' / '+M.pairs+'</span><span class="stat" id="mt">'+fmtTime(Math.floor((Date.now()-M.t0)/1000))+'</span></div>'+
+  '<div class="grid">'+g+'</div>';
+}
+function flipMatch(i){
+  var M=S.match;if(!M||M.lock)return;
+  var c=M.cards[i];if(!c||c.open||c.done)return;
+  c.open=true;M.sel.push(i);
+  if(M.sel.length===2){
+    M.moves++;
+    var a=M.cards[M.sel[0]],b=M.cards[M.sel[1]];
+    if(a.id===b.id){
+      a.done=b.done=true;M.matched++;M.sel=[];
+      if(M.matched===M.pairs){finishMatch();return;}
+      render();
+    }else{
+      M.lock=true;render();
+      setTimeout(function(){
+        a.open=false;b.open=false;M.sel=[];M.lock=false;
+        if(S.view==='match'&&S.match===M)render();
+      },800);
+    }
+  }else render();
+}
+function finishMatch(){
+  var M=S.match;
+  M.time=Math.round((Date.now()-M.t0)/1000);
+  var prev=num('ukt-match-best');
+  M.newBest=!prev||M.moves<prev;M.hs=M.newBest?M.moves:prev;
+  if(M.newBest)lsSet('ukt-match-best',M.moves);
+  submitPoints(Math.max(10,100-M.moves*5));
+  go('matchend');
+}
+function matchEnd(){
+  var M=S.match;
+  var list=M.cards.filter(function(c,i){return i%1===0;});
+  var seen={},rows=[];
+  M.cards.forEach(function(c){seen[c.id]=seen[c.id]||[];seen[c.id].push(c.t);});
+  Object.keys(seen).forEach(function(k){rows.push('<li><div class="q">'+esc(seen[k][0])+'</div><div class="ans">'+esc(seen[k][1])+'</div></li>');});
+  return '<section class="panel" style="margin-top:24px"><div class="hint" style="margin-bottom:6px">'+who()+'</div><div class="eyebrow">Semua pasangan ketemu</div>'+
+  '<div class="score" style="margin-top:6px"><div class="big">'+M.moves+'</div><div><h2>langkah</h2><p class="hint" style="margin-top:4px">Waktu '+fmtTime(M.time)+'</p></div></div>'+
+  '<p style="margin-top:12px">'+(M.newBest?'<span class="best">Rekor baru Cocokkan</span>':'<span class="hint">Rekor Cocokkan: '+M.hs+' langkah</span>')+'</p>'+
+  '<div class="row" style="margin-top:16px"><button class="btn primary" data-act="mstart" data-set="'+M.set+'">Main lagi</button><button class="btn" data-act="play" data-g="match">Ganti topik</button><button class="btn" data-act="home">Menu utama</button></div></section>'+
+  '<section class="panel"><h2>Pasangan yang benar</h2><ul class="rev">'+rows.join('')+'</ul></section>';
+}
+
+/* ---------- profil ---------- */
+function startRace(){var list=shuffle(pool()).slice(0,12);if(!list.length)return;S.race={list:list,i:0,position:0,time:45,score:0,pick:null,done:false};go('race');tick=setInterval(function(){if(S.view!=='race')return;S.race.time--;if(S.race.time<=0){finishRace();return;}var e=document.getElementById('race-time');if(e)e.textContent=S.race.time+' dtk';},1000);}
+function raceView(){var R=S.race,q=R.list[R.i];if(!R.opts||R.optsIndex!==R.i){R.opts=shuffle([q.a].concat(q.w));R.optsIndex=R.i;}return '<div class="hud"><button class="link" data-act="quit">Keluar</button><span class="stat">Skor '+R.score+'</span><span class="stat" id="race-time">'+R.time+' dtk</span></div><section class="panel"><h2>🏁 Balap Kuis</h2><p class="hint">Jawab benar agar mobil melaju. Waktu terus berjalan!</p><div class="race-track"><div class="race-car" style="left:'+Math.min(82,R.position*8)+'%">🏎️</div></div><div class="race-meter"><i style="width:'+Math.min(100,R.position/R.list.length*100)+'%"></i></div><p class="hint" style="margin-top:10px">Soal '+(R.i+1)+' / '+R.list.length+' · Posisi '+R.position+'</p><h2 style="margin:18px 0 12px">'+esc(q.q)+'</h2>'+optsHtml(R.opts,q,R.pick,'racepick')+'</section>';}
+function finishRace(){var R=S.race;if(!R)return;stopTimer();R.done=true;submitPoints(R.score);go('raceend');}
+function raceEnd(){var R=S.race;return '<section class="panel" style="margin-top:22px"><div class="eyebrow">Garis finis</div><h2>Balapan selesai!</h2><div class="score"><div class="big">'+R.position+'</div><div><h2>soal terlewati</h2><p class="hint">Skor: '+R.score+' poin</p></div></div>'+endButtons('race')+'</section>';}
+function raceAnswer(i){var R=S.race;if(!R||R.done)return;var q=R.list[R.i],opts=shuffle([q.a].concat(q.w));/* option order is rendered deterministically below from stored array */}
+function profileView(){
+  var f=S.pf,has=!!getProfile();
+  var groups=TK_GROUPS.map(function(g){var items=TK.map(function(t,i){return t[3]===g?'<button class="chip" data-act="pftk" data-i="'+i+'" '+(has?'disabled':'')+' aria-pressed="'+(f.tk===i)+'"><span class="dot" style="background:var(--belt-'+t[1]+')"></span>'+esc(t[0])+'</button>':'';}).join('');return '<div class="grp"><div class="gh">'+esc(g)+'</div><div class="row">'+items+'</div></div>';}).join('');
+  var av=AVATARS.map(function(a){return '<button class="avatar-choice" data-act="pfavatar" data-avatar="'+a+'" aria-pressed="'+((f.avatar||'🐯')===a)+'" aria-label="Avatar '+a+'">'+a+'</button>';}).join('');
+  var sel=f.tk>=0?'<p class="hint" style="margin-top:12px">Dipilih: <b>'+esc(TK[f.tk][0])+'</b>, '+esc(TK[f.tk][2])+'.</p>':'';
+  return '<section class="panel" style="margin-top:24px"><h2>'+(has?'Profil peserta':'Buat profil peserta')+'</h2><p class="hint" style="margin-top:6px">Profil disimpan di perangkat ini tanpa login akun.</p><p class="hint" style="margin-top:12px">Nama dan tingkat sabuk hanya bisa dipilih satu kali. Pastikan datanya benar sebelum menyimpan.</p><label class="lbl" for="pf-name">Nama (tidak bisa diganti)</label><input id="pf-name" class="inp" type="text" maxlength="40" autocomplete="off" placeholder="Tulis namamu" value="'+esc(f.name)+'" '+(has?'disabled':'')+'><div class="lbl">Pilih tingkat sabuk (tidak bisa diganti)</div>'+groups+sel+'<div class="lbl" style="margin-top:14px">Pilih avatar hewan</div><p class="hint">Avatar bisa diganti kapan saja.</p><div class="avatar-grid">'+av+'</div>'+(f.err?'<p class="err" role="alert">'+esc(f.err)+'</p>':'')+'<div class="row" style="margin-top:18px"><button class="btn primary" data-act="pfsave">'+(has?'Simpan avatar':'Buat profil')+'</button>'+(has?'<button class="btn" data-act="home">Kembali</button>':'')+'</div></section>';
+}
+function deepExplain(q,c){
+  var common='Saat mempelajari bagian ini, jangan berhenti pada menghafal satu jawaban. Perhatikan kata kunci pada pertanyaan, pahami mengapa jawaban tersebut sesuai, lalu hubungkan dengan istilah lain dalam topik yang sama. Coba ceritakan kembali dengan kalimat sendiri seolah-olah sedang menjelaskan kepada teman latihan.';
+  var extra={islam:'Dalam materi Al-Islam, pahami urutan peristiwa, nama tokoh, istilah, dan nilai yang terkandung di dalamnya. Ketika menemukan nama atau tanggal, catat bersama peristiwa yang berkaitan agar tidak tertukar. Hubungkan pengetahuan sejarah dengan nilai akhlak seperti amanah, kejujuran, kesabaran, dan tanggung jawab.',muh:'Kemuhammadiyahan membahas gerakan, tujuan, organisasi, dan amal usaha Muhammadiyah. Saat membaca, bedakan nama organisasi, kedudukan, serta bidang tugasnya. Memahami hubungan antarbagian akan memudahkan mengingat mengapa sebuah organisasi atau majelis dibentuk dan apa kontribusinya bagi masyarakat.',ts:'Sejarah Tapak Suci perlu dipahami sebagai rangkaian perkembangan perguruan, tokoh, dan organisasi. Buat garis waktu sederhana jika mempelajari tanggal atau peristiwa. Untuk nama tokoh, pasangkan setiap nama dengan peran yang disebut dalam materi UKT, lalu ulangi secara berkala agar tidak tertukar.',lam:'Lambang, ikrar, dan doa mengandung simbol serta nilai. Saat mempelajari lambang, amati setiap unsur secara terpisah: bentuk, warna, bunga, tangan, dan sinar. Setelah mengetahui arti tiap unsur, jelaskan bagaimana makna-makna itu saling melengkapi sebagai pedoman sikap anggota.',tk:'Jenjang dan sabuk menunjukkan tahapan pembinaan. Pelajari urutan tingkat dari dasar ke tingkat berikutnya, warna sabuk, serta istilah yang menyertainya. Gunakan tabel atau kartu hafalan untuk membandingkan tingkat yang mirip. Penetapan tingkat sebenarnya mengikuti ketentuan perguruan dan hasil pembinaan resmi.',jr:'Materi jurus dan gerak perlu dipelajari dengan mengingat nama jurus serta istilah gerak yang tercantum dalam materi. Bacalah urutan dan istilah secara perlahan, lalu praktikkan hanya dalam latihan resmi dengan pengawasan pelatih. Penjelasan tertulis membantu mengingat nama, tetapi tidak menggantikan contoh gerak dan koreksi langsung dari pelatih.'};
+  return '<p style="margin-top:10px">'+esc(extra[c]||common)+'</p><p style="margin-top:8px">'+esc(common)+'</p>';
+}
+function materialsView(){
+  var groups=CATS.map(function(c){var qs=BANK.filter(function(q){return q.c===c[0];});if(!qs.length)return '';var body=qs.map(function(q){return '<article class="material-item"><h3>'+esc(q.q)+'</h3><p><b>Inti materi:</b> '+esc(q.a)+'</p><p style="margin-top:4px">'+esc(q.e)+'</p></article>';}).join('');return '<section class="panel"><h2>'+esc(c[1])+'</h2>'+body+'</section>';}).join('');
+  return '<div class="row between" style="margin-top:20px"><h2>Materi Belajar Tapak Suci</h2><button class="link" data-act="home">Kembali</button></div><p class="lede">Baca dan pahami materi berikut sebelum mulai latihan. Setiap bagian memuat pertanyaan inti, jawaban, dan penjelasan dari bank soal web.</p>'+groups+'<button class="btn primary block" data-act="home">Selesai belajar — ke menu latihan</button>';
+}
+
+/* ---------- render ---------- */
+function render(){
+  var v=S.view,h;
+  if(v==='profile')h=profileView();else if(v==='materials')h=materialsView();else if(v==='race')h=raceView();else if(v==='raceend')h=raceEnd();else if(v==='home')h=home();else if(v==='quiz')h=quiz();else if(v==='result')h=result();else if(v==='cards')h=cards();
+  else if(v==='arena')h=arenaView();else if(v==='arenaend')h=arenaEnd();
+  else if(v==='blitz')h=blitzView();else if(v==='blitzend')h=blitzEnd();
+  else if(v==='msetup')h=msetup();else if(v==='match')h=matchView();else h=matchEnd();
+  app.innerHTML=h;
+  var answered=(v==='quiz'&&S.run.items[S.run.i].pick!==null)||(v==='arena'&&S.arena.cur.pick!==null);
+  if(answered){
+    var b=document.getElementById('nextBtn');
+    if(b){try{b.focus({preventScroll:true});}catch(e){}}
+    var f=document.getElementById('fb');
+    if(f){try{f.scrollIntoView({block:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}catch(e){}}
+  }
+}
+
+/* ---------- aksi ---------- */
+function play(g){
+  if(!getProfile()){S.pf={name:'',tk:-1,avatar:'🐯',err:''};go('profile');return;}
+  if(g==='quiz'){var l=shuffle(pool()).slice(0,nFor());if(l.length)startQuiz(l);}
+  else if(g==='cards'){var c=shuffle(pool()).slice(0,nFor());if(c.length){S.cards={items:c,i:0,flip:false};go('cards');}}
+  else if(g==='arena')startArena();
+  else if(g==='blitz')startBlitz();
+  else if(g==='match')go('msetup');
+  else if(g==='race')startRace();
+}
+function act(a,d){
+  if(a==='race'){startRace();}
+  else if(a==='racepick'){var R=S.race;if(!R||R.pick!==null)return;R.pick=parseInt(d.i,10);if(R.opts[R.pick]===R.list[R.i].a){R.position++;R.score+=10;}else{R.time=Math.max(0,R.time-4);}if(R.position>=R.list.length||R.time<=0){finishRace();return;}R.i++;R.pick=null;render();}
+  else if(a==='cat'){S.sel[d.id]=!S.sel[d.id];render();}
+  else if(a==='allcats'){CATS.forEach(function(c){S.sel[c[0]]=true;});render();}
+  else if(a==='count'){S.count=d.v==='all'?'all':parseInt(d.v,10);render();}
+  else if(a==='play'||a==='replay'){play(d.g);}
+  else if(a==='pick'){
+    var it=S.run.items[S.run.i];if(it.pick!==null)return;
+    it.pick=parseInt(d.i,10);if(it.opts[it.pick]===it.q.a)S.run.score++;
+    render();
+  }
+  else if(a==='next'){
+    if(S.run.i+1<S.run.items.length){S.run.i++;render();toTop();}
+    else{saveBest(Math.round(S.run.score/S.run.items.length*100),S.run.items.length);submitPoints(S.run.score*10);go('result');}
+  }
+  else if(a==='quit'||a==='home'){go('home');}
+  else if(a==='again'){play('quiz');}
+  else if(a==='retrywrong'){
+    var w=S.run.items.filter(function(it){return it.opts[it.pick]!==it.q.a;}).map(function(it){return it.q;});
+    if(w.length)startQuiz(shuffle(w));
+  }
+  else if(a==='flip'){S.cards.flip=!S.cards.flip;render();}
+  else if(a==='cprev'){if(S.cards.i>0){S.cards.i--;S.cards.flip=false;render();}}
+  else if(a==='cnext'){
+    if(S.cards.i+1<S.cards.items.length){S.cards.i++;S.cards.flip=false;}
+    else{S.cards.items=shuffle(S.cards.items);S.cards.i=0;S.cards.flip=false;}
+    render();
+  }
+  else if(a==='apick'){answerArena(parseInt(d.i,10));}
+  else if(a==='anext'){
+    var A=S.arena;
+    if(A.lives<=0||A.i+1>=A.list.length)finishArena();
+    else{A.i++;loadArenaQ();}
+  }
+  else if(a==='bans'){answerBlitz(d.v==='1');}
+  else if(a==='mstart'){startMatch(d.set);}
+  else if(a==='mflip'){flipMatch(parseInt(d.i,10));}
+  else if(a==='materials'){go('materials');}
+  else if(a==='editavatar'){var p=getProfile();S.pf={name:p.name,tk:p.tk,avatar:p.avatar||'🐯',err:''};go('profile');}
+  else if(a==='pfavatar'){S.pf.avatar=d.avatar;render();}
+  else if(a==='pftk'){if(getProfile())return;S.pf.tk=parseInt(d.i,10);S.pf.err='';render();}
+  else if(a==='pfsave'){
+    var existing=getProfile();
+    if(existing){saveProfile(existing.name,existing.tk,S.pf.avatar||existing.avatar);go('home');return;}
+    var nm=(S.pf.name||'').replace(/\s+/g,' ').trim();
+    if(!nm){S.pf.err='Tulis namamu dulu.';render();var el=document.getElementById('pf-name');if(el)el.focus();return;}
+    if(S.pf.tk<0){S.pf.err='Pilih tingkat sabukmu.';render();return;}
+    saveProfile(nm,S.pf.tk,S.pf.avatar||'🐯');go('home');
+  }
+}
+app.addEventListener('click',function(e){
+  var t=e.target.closest('[data-act]');if(!t||t.disabled)return;
+  act(t.getAttribute('data-act'),t.dataset);
+});
+document.addEventListener('input',function(e){
+  if(e.target&&e.target.id==='pf-name'){S.pf.name=e.target.value;}
+});
+document.addEventListener('keydown',function(e){
+  var v=S.view;
+  if(e.target&&e.target.id==='pf-name'){if(e.key==='Enter')act('pfsave',{});return;}
+  if(v==='quiz'){
+    var it=S.run.items[S.run.i];
+    if(it.pick===null&&/^[1-4]$/.test(e.key))act('pick',{i:String(parseInt(e.key,10)-1)});
+    else if(it.pick!==null&&e.key==='ArrowRight')act('next',{});
+  }else if(v==='arena'){
+    var c=S.arena.cur;
+    if(c.pick===null&&/^[1-4]$/.test(e.key))act('apick',{i:String(parseInt(e.key,10)-1)});
+    else if(c.pick!==null&&e.key==='ArrowRight')act('anext',{});
+  }else if(v==='blitz'){
+    if(e.key==='ArrowRight')answerBlitz(true);
+    else if(e.key==='ArrowLeft')answerBlitz(false);
+  }else if(v==='cards'){
+    if(e.key==='ArrowRight')act('cnext',{});
+    else if(e.key==='ArrowLeft')act('cprev',{});
+  }
+});
+if(!getProfile()){S.pf={name:'',tk:-1,avatar:'🐯',err:''};S.view='profile';}
+render();
+})();
+</script>
+
+</body></html>
